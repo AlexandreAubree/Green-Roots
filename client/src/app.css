@@ -1,0 +1,23 @@
+/* Variables CSS */
+:root {
+    --color-kaki-dark: #485B3D;
+    --color-kaki-light: #5D7250;
+    --color-taupe-light: #E7E3D9;
+    --color-beige: #F6F4EE;
+    --color-text: #263120;
+}
+
+/* Boutons primaires */
+.btn-primary {
+    background-color: var(--color-kaki-dark);
+    color: white;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+}
+
+/* Cartes produits */
+.card {
+    background-color: white;
+    border: 1px solid var(--color-taupe-light);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}

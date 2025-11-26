@@ -7,7 +7,6 @@ export function notFoundMiddleware(req, res) {
     .json({ error: "Not found" });  
 }
 
-// eslint-disable-next-line no-unused-vars
 export function errorMiddleware(err, req, res, _next) {
   // on log l'erreur pour le dev qui debug
   console.error(err);

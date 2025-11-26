@@ -1,4 +1,5 @@
 import Joi from "joi";
+import { registerUserSchema } from "../schemas/register.schemas.js";
 import jwt from "jsonwebtoken";
 import argon2 from "argon2";
 import { HttpBadRequestError, HttpConflictError, httpStatusCodes, HttpUnauthorizedError } from "../errors/http.errors.js";
@@ -6,14 +7,6 @@ import { User } from "../models/index.js";
 
 export const authController = {
   async registerUser(req, res) {
-    // Définir un schéma extrait du dossier `api/schemas`)
-    const registerUserSchema = Joi.object({
-      firstname: Joi.string().min(2).trim().required(),
-      lastname: Joi.string().min(2).trim().required(), 
-      email: Joi.string().email().required(), // ✅ Validation email améliorée
-      password: Joi.string().min(8).regex(/[0-9]/).regex(/[a-z]/).regex(/[A-Z]/).required(), 
-    });
-    
     const { firstname, lastname, email, password } = Joi.attempt(req.body, registerUserSchema);
 
     // Vérifier si l'email n'est pas déjà pris
@@ -80,7 +73,7 @@ export const authController = {
     // ✅ Récupérer l'utilisateur avec tous les champs nécessaires
     const user = await User.findOne({ 
       where: { email },
-      attributes: ['id', 'firstname', 'lastname', 'email', 'password', 'role', 'created_at', 'updated_at'] // ✅ Inclure l'ID !
+      attributes: ['id', 'firstname', 'lastname', 'email', 'password', 'role', 'created_at', 'updated_at']
     }); 
 
     if (!user || !user.password) {
@@ -131,26 +124,21 @@ export const authController = {
 
   async getCurrentUserInfo(req, res) {
     const userId = req.userId;
-    
     const user = await User.findByPk(userId, { 
       attributes: { exclude: ["password"] }
     });
-
     if (!user) {
       throw new HttpUnauthorizedError("Utilisateur non trouvé");
     }
-
     res.json(user);
   },
 
-  // ✅ Nouvelle méthode pour la déconnexion
   async logoutUser(req, res) {
     res.clearCookie('token', {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax'
     });
-    
     res.json({ message: "Déconnexion réussie" });
   }
 };

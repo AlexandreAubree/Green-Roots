@@ -20,7 +20,7 @@ export const httpRequester = {
   
     if (!response.ok) {
       console.error(response);
-      throw new Error(`Failed to fetch ${method} ${endpoint}: ${response.statusText}`);
+      throw new Error(`Erreur de connexion ${method} ${endpoint}: ${response.statusText}`);
     }
   
     // Certaines routes API ne renvoie pas de body (ex: routes DELETE avec retour 204 No Content)

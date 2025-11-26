@@ -4,6 +4,8 @@ import { apiRouter } from "./routers/index.js";
 import cors from "cors";
 import { xss } from "express-xss-sanitizer";
 import cookieParser from 'cookie-parser';
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
 
 const port = process.env.PORT || 3000;
 
@@ -18,23 +20,34 @@ app.use(
     methods: ["GET", "POST", "PATCH", "DELETE"],
   })
 );
-//trop bien les arbres
+
 // Middleware pour parser les données JSON entrantes
 app.use(express.json());
 
+// Middleware pour sécuriser les en-têtes HTTP
+app.use(helmet());
+
+
+// Middleware de limitation du nombre de requêtes
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100, // Limite chaque IP à 100 requêtes par fenêtre
+  message: 'Trop de requêtes venant de cette IP, veuillez réessayer plus tard.'
+});
+app.use('/api/',limiter);
+
+// Middleware pour protéger contre les attaques XSS
 app.use(xss());
 
 app.use(cookieParser());//ajouté après avoir fait un npm install cookie-parser (pour stocker et réutiliser le token dans les cookies)
 
-// test Daniela
+// Middleware de logging simple
 app.use((req, res, next) => {
   console.log("👉 Route demandée :", req.method, req.url);
   next();
 });
 
-// Avec ce middleware, on va nettoyer les informations reçues de potentielles attaques XSS
-//app.use(xss());
-// Middleware des routes de l'API
+// On utilise le routeur principal pour toutes les routes commençant par /api
 app.use(apiRouter);
 
 // Démarrer le serveur

@@ -1,4 +1,5 @@
 export default {
   testEnvironment: "node",
-  transform: {},  // on ne fait pas de transpilation
+  coveragePathIgnorePatterns: ["/node_modules/"],
+  collectCoverageFrom: ["api/**/*.js"],
 };

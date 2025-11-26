@@ -1,6 +1,5 @@
 export function checkId(req, res, next) {
 
-  // Ajout Daniela pr vérification
   console.log("🔎 checkId → params.id =", req.params.id);
 
     // récuperer l'id et transformer en entier en base 10

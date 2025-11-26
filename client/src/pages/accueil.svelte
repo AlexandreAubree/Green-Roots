@@ -54,7 +54,7 @@
     height: 50vh;
     min-height: 100px;
     background: url("/banniere.png") center center / cover no-repeat;
-    background-color: #e8e4dc;
+    background-color: var(--color-taupe-light);
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -65,7 +65,7 @@
 
   .hero-text {
     position: relative;
-    color: #1c331a;
+    color: var(--color-text);
     max-width: 600px;
     display: flex;
     flex-direction: column;

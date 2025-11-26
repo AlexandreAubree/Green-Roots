@@ -56,7 +56,7 @@ export const userController = {
       );
     }
 
-    // mettre à jour les champs autorisés // ajout daniela
+    // mettre à jour les champs autorisés
     if (data.firstname) user.firstname = data.firstname;
     if (data.lastname) user.lastname = data.lastname;
     if (data.email) user.email = data.email;

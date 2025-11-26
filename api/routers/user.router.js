@@ -5,7 +5,7 @@ import { checkId } from "../middlewares/check-id.middleware.js";
 
 export const userRouter = Router();
 
-// ajout daniela pour modifier password
+// Modifier son mot de passe
 userRouter.patch('/me/password', isAuthed, userController.updatePassword);
 // Récupérer tous les utilisateurs
 userRouter.get('/', userController.getAll);
